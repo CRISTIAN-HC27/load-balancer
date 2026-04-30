@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estado de Vehículos</title>
+</head>
+<body style="font-family: Arial; text-align: center; background: #f4f4f4;">
+
+  <div style="background: white; padding: 20px; margin-top: 50px; display: inline-block; border-radius: 10px;">
+    
+    <h1>🚗 Estado de Vehículos</h1>
+
+    <input 
+      id="zona" 
+      placeholder="Ej: centro" 
+      style="padding: 8px; width: 200px;"
+    >
+
+    <button onclick="consultar()" style="padding: 8px;">
+      Consultar
+    </button>
+
+    <p id="replica" style="margin-top: 15px;"></p>
+
+    <table border="1" style="margin-top: 20px; width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: #eee;">
+          <th>Zona</th>
+          <th>Vehículos Disponibles</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="tabla"></tbody>
+    </table>
+
+  </div>
+
+  <script>
+    async function consultar() {
+      const zona = document.getElementById('zona').value;
+
+      if (!zona) {
+        alert('Ingrese una zona');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/estado?zona=${zona}`);
+        const data = await res.json();
+
+        // Mostrar réplica (clave para el taller)
+        document.getElementById('replica').innerHTML = 
+          `Respondido por réplica en puerto: <strong>${data.replica}</strong>`;
+
+        // Pintar tabla
+        const fila = `
+          <tr>
+            <td>${data.zona}</td>
+            <td>${data.vehiculos_disponibles}</td>
+            <td style="color: ${data.estado === 'disponible' ? 'green' : 'red'}; font-weight: bold;">
+              ${data.estado}
+            </td>
+          </tr>
+        `;
+
+        document.getElementById('tabla').innerHTML = fila;
+
+      } catch (error) {
+        console.error(error);
+        alert('Error al consultar');
+      }
+    }
+  </script>
+
+</body>
+</html>
