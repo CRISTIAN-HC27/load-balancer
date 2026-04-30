@@ -9,7 +9,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 app.use(express.json());
-app.use(express.static(join(__dirname, '../public')));
 
 app.use('/api', vehiculoRoutes);
 
